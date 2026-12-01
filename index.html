@@ -1,38 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176b4d">
-
   <title>FoodBridge AI — Save Food. Share Hope.</title>
   <meta name="description" content="FoodBridge AI connects surplus food donors, events and NGOs to reduce food waste and support communities.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-<div class="topline">
-  ✳ A smarter way to connect surplus food with communities
-</div>
+<div class="topline">✳ A smarter way to connect surplus food with communities</div>
 
 <header>
   <a class="brand" href="#">
     <b>FB</b>
-    <span>
-      FoodBridge <i>AI</i>
-      <small>Save Food. Share Hope.</small>
-    </span>
+    <span>FoodBridge <i>AI</i><small>Save Food. Share Hope.</small></span>
   </a>
-
-  <button id="menuToggle" class="menu" type="button">☰</button>
-
+  <button id="menuToggle" class="menu" type="button" aria-label="Open navigation">☰</button>
   <nav id="nav">
     <a href="#available">Find Food</a>
     <a href="#how">How it works</a>
@@ -42,508 +30,194 @@
 </header>
 
 <main>
-
-  <!-- HERO -->
   <section class="hero wrap">
     <div>
       <label class="eyebrow">FOOD SHARING, MADE SIMPLE</label>
-
-      <h1>
-        Good food deserves
-        <br>
-        <em>a better destination.</em>
-      </h1>
-
-      <p>
-        Discover available food donations from events and local
-        organisations. Help useful food reach people and communities
-        who need it.
-      </p>
-
+      <h1>Good food deserves<br><em>a better destination.</em></h1>
+      <p>Discover available food donations from events and local organisations. Help useful food reach people and communities who need it.</p>
       <a class="btn" href="#available">Explore available food →</a>
       <a class="btn pale" href="#list-food">Share surplus food</a>
-
-      <small class="note">
-        ✓ Browse available listings without creating an account.
-      </small>
+      <small class="note">✓ Browse available listings without creating an account.</small>
     </div>
-
     <div class="heroart">
       <div class="plate">🥘</div>
-
-      <div class="float f1">
-        🥗 <b>Share surplus</b>
-        <small>Make good food count</small>
-      </div>
-
-      <div class="float f2">
-        ✓ <b>Community first</b>
-        <small>Connect · Coordinate · Care</small>
-      </div>
+      <div class="float f1">🥗 <b>Share surplus</b><small>Make good food count</small></div>
+      <div class="float f2">✓ <b>Community first</b><small>Connect · Coordinate · Care</small></div>
     </div>
   </section>
 
-  <!-- STRIP -->
   <section class="strip wrap">
-    <span>01　Find available food</span>
-    <span>02　Register your NGO</span>
-    <span>03　List event surplus</span>
-    <span>04　Coordinate collection</span>
+    <span>01　Find available food</span><span>02　Register your NGO</span>
+    <span>03　List event surplus</span><span>04　Coordinate collection</span>
   </section>
 
-  <!-- FOOD BOARD -->
   <section class="wrap section" id="available">
-
     <div class="heading">
       <div>
         <label class="eyebrow">COMMUNITY FOOD BOARD</label>
         <h2>Available food <em>nearby</em></h2>
-        <p>
-          Browse current listings and check details before
-          requesting a donation.
-        </p>
+        <p>Browse current listings and check details before requesting a donation.</p>
       </div>
-
       <b class="demo">● FOOD DONATIONS</b>
     </div>
-
     <div class="filters">
-      <input
-        id="search"
-        type="search"
-        placeholder="Search food, area or event..."
-      >
-
-      <select id="category">
+      <input id="search" type="search" placeholder="Search food, area or event..." aria-label="Search food listings">
+      <select id="category" aria-label="Filter by food category">
         <option value="all">All food types</option>
-        <option>Cooked meals</option>
-        <option>Packaged food</option>
-        <option>Fruits & vegetables</option>
-        <option>Bakery</option>
+        <option>Cooked meals</option><option>Packaged food</option>
+        <option>Fruits &amp; vegetables</option><option>Bakery</option>
       </select>
-
-      <select id="status">
+      <select id="status" aria-label="Filter by availability">
         <option value="all">All availability</option>
-        <option>Available</option>
-        <option>Limited</option>
+        <option value="available">Available now</option>
+        <option value="ending">Ending soon</option>
       </select>
     </div>
-
     <div id="listings" class="cards">
-      <div class="empty">
-        <h3>Loading food listings...</h3>
-        <p>Please wait.</p>
-      </div>
+      <div class="empty"><h3>Loading food listings...</h3><p>Please wait.</p></div>
     </div>
-
-    <p class="notice">
-      <b>Food safety:</b>
-      Every donation must be checked for freshness, preparation,
-      storage, allergens and safe transportation before collection.
-    </p>
-
+    <p class="notice"><b>Food safety:</b> Every donation must be checked for freshness, preparation, storage, allergens and safe transportation before collection.</p>
   </section>
 
-  <!-- FOOD LISTING -->
   <section class="band" id="list-food">
-
     <div class="wrap split">
-
       <div>
         <label class="eyebrow">HAVE SURPLUS FOOD?</label>
-
-        <h2>
-          Turn extra food
-          <br>
-          into <em>shared good.</em>
-        </h2>
-
-        <p>
-          Restaurants, event organisers, hostels and community
-          groups can list suitable surplus food so receiving
-          organisations can find it.
-        </p>
-
+        <h2>Turn extra food<br>into <em>shared good.</em></h2>
+        <p>Restaurants, event organisers, hostels and community groups can list suitable surplus food so receiving organisations can find it.</p>
         <ul>
-          <li>Simple food listing form</li>
-          <li>Pickup details and availability window</li>
+          <li>Simple food listing form</li><li>Pickup details and availability window</li>
           <li>Food-safety information checklist</li>
         </ul>
       </div>
 
       <form id="foodForm" class="form">
-
         <h3>＋ List surplus food</h3>
         <p>Share the basic details of your donation.</p>
-
         <div class="grid">
-
-          <label>
-            Donor / event name
-            <input
-              name="donor"
-              required
-              maxlength="70"
-              placeholder="e.g. Community Event"
-            >
+          <label>Donor / event name
+            <input name="donor" required maxlength="70" placeholder="e.g. Community Event">
           </label>
-
-          <label>
-            Food category
+          <label>Food name
+            <input name="foodTitle" required maxlength="120" placeholder="e.g. Vegetable pulao and dal">
+          </label>
+          <label>Food category
             <select name="category" required>
               <option value="">Choose category</option>
-              <option>Cooked meals</option>
-              <option>Packaged food</option>
-              <option>Fruits & vegetables</option>
-              <option>Bakery</option>
+              <option>Cooked meals</option><option>Packaged food</option>
+              <option>Fruits &amp; vegetables</option><option>Bakery</option>
             </select>
           </label>
-
-          <label>
-            Approx. quantity
-            <input
-              name="quantity"
-              required
-              type="number"
-              min="0.01"
-              step="0.01"
-              placeholder="e.g. 40"
-            >
+          <label>Approx. quantity
+            <input name="quantity" required type="number" min="0.01" step="0.01" placeholder="e.g. 40">
           </label>
-
-          <label>
-            Quantity unit
+          <label>Quantity unit
             <select name="quantityUnit" required>
-              <option value="meals">Meals</option>
-              <option value="packets">Packets</option>
-              <option value="kg">Kilograms</option>
-              <option value="crates">Crates</option>
-              <option value="boxes">Boxes</option>
-              <option value="litres">Litres</option>
+              <option value="meals">Meals</option><option value="packets">Packets</option>
+              <option value="kg">Kilograms</option><option value="crates">Crates</option>
+              <option value="boxes">Boxes</option><option value="litres">Litres</option>
             </select>
           </label>
-
-          <label>
-            Area / locality
-            <input
-              name="area"
-              required
-              placeholder="e.g. Civil Lines"
-            >
+          <label>Area / locality
+            <input name="area" required maxlength="120" placeholder="e.g. Civil Lines">
           </label>
-
-          <label>
-            City
-            <input
-              name="city"
-              required
-              placeholder="e.g. Budaun"
-            >
+          <label>City<input name="city" required maxlength="100" placeholder="e.g. Budaun"></label>
+          <label>State<input name="state" required maxlength="100" placeholder="e.g. Uttar Pradesh"></label>
+          <label>Pickup available from
+            <input name="pickupFrom" type="datetime-local" required>
           </label>
-
-          <label>
-            State
-            <input
-              name="state"
-              required
-              placeholder="e.g. Uttar Pradesh"
-            >
+          <label>Available until
+            <input name="until" type="datetime-local" required>
           </label>
-
-          <label>
-            Available until
-            <input
-              name="until"
-              type="datetime-local"
-              required
-            >
+          <label>Contact phone
+            <input name="phone" type="tel" required maxlength="25" placeholder="Contact number">
           </label>
-
-          <label>
-            Contact phone
-            <input
-              name="phone"
-              type="tel"
-              required
-              maxlength="25"
-              placeholder="Contact number"
-            >
+          <label>Food prepared at
+            <input name="preparedAt" type="datetime-local">
           </label>
-
-          <label>
-            Food prepared at
-            <input
-              name="preparedAt"
-              type="datetime-local"
-            >
+          <label class="wide">Pickup / storage notes
+            <textarea name="notes" rows="3" maxlength="1500" placeholder="Packaging, storage, allergens and pickup details"></textarea>
           </label>
-
-          <label class="wide">
-            Pickup / storage notes
-            <textarea
-              name="notes"
-              rows="3"
-              placeholder="Packaging, storage, allergens and pickup details"
-            ></textarea>
-          </label>
-
         </div>
-
         <label class="consent">
           <input type="checkbox" required>
-          I confirm the details are accurate and will provide
-          preparation, storage, allergen and safety information
-          for verification.
+          I confirm the details are accurate and will provide preparation, storage, allergen and safety information for verification.
         </label>
-
-        <button class="btn full" type="submit">
-          Submit food listing →
-        </button>
-
-        <small>
-          Submitting a listing does not certify food safety.
-          Suitability must be checked before collection.
-        </small>
-
+        <button class="btn full" type="submit">Submit food listing →</button>
+        <small>Submitting a listing does not certify food safety. Suitability must be checked before collection.</small>
       </form>
-
     </div>
   </section>
 
-  <!-- NGO REGISTRATION -->
   <section class="wrap section" id="ngo">
-
     <div class="ngo">
-
       <div class="heart">♡</div>
-
       <div>
         <label class="eyebrow">FOR NON-PROFIT ORGANISATIONS</label>
-
         <h2>Are you an NGO or community group?</h2>
-
-        <p>
-          Register your organisation so it can be reviewed
-          for suitable food donation matches.
-        </p>
+        <p>Register your organisation so it can be reviewed for suitable food donation matches.</p>
       </div>
-
-      <button class="outline" id="openNgo" type="button">
-        Register your NGO →
-      </button>
-
+      <button class="outline" id="openNgo" type="button">Register your NGO →</button>
     </div>
-
   </section>
 
-  <!-- HOW IT WORKS -->
   <section class="wrap section" id="how">
-
-    <div class="heading center">
-      <div>
-        <label class="eyebrow">A SIMPLE CONNECTION</label>
-        <h2>How FoodBridge <em>works</em></h2>
-        <p>
-          A clear process from listing surplus food to
-          coordinating collection.
-        </p>
-      </div>
-    </div>
-
+    <div class="heading center"><div>
+      <label class="eyebrow">A SIMPLE CONNECTION</label>
+      <h2>How FoodBridge <em>works</em></h2>
+      <p>A clear process from listing surplus food to coordinating collection.</p>
+    </div></div>
     <div class="steps">
-
-      <article>
-        <b>01</b>
-        <div>🍱</div>
-        <h3>Food is listed</h3>
-        <p>
-          A donor shares food, quantity, location and pickup window.
-        </p>
-      </article>
-
-      <article>
-        <b>02</b>
-        <div>✦</div>
-        <h3>Suitable match</h3>
-        <p>
-          The system suggests matches using quantity,
-          category, area and timing.
-        </p>
-      </article>
-
-      <article>
-        <b>03</b>
-        <div>🤝</div>
-        <h3>NGO coordinates</h3>
-        <p>
-          A receiving organisation checks details and
-          coordinates collection.
-        </p>
-      </article>
-
-      <article>
-        <b>04</b>
-        <div>🌱</div>
-        <h3>Impact is recorded</h3>
-        <p>
-          Completed donations help track food shared
-          through the platform.
-        </p>
-      </article>
-
+      <article><b>01</b><div>🍱</div><h3>Food is listed</h3><p>A donor shares food, quantity, location and pickup window.</p></article>
+      <article><b>02</b><div>✦</div><h3>Suitable match</h3><p>The system suggests matches using quantity, category, area and timing.</p></article>
+      <article><b>03</b><div>🤝</div><h3>NGO coordinates</h3><p>A receiving organisation checks details and coordinates collection.</p></article>
+      <article><b>04</b><div>🌱</div><h3>Impact is recorded</h3><p>Completed donations help track food shared through the platform.</p></article>
     </div>
-
   </section>
 
-  <!-- ABOUT -->
   <section class="wrap about">
-
     <div>
-      <label class="eyebrow">OUR PURPOSE</label>
-      <h2>Less waste. More care.</h2>
-
-      <p>
-        FoodBridge AI is a school exhibition project exploring
-        how intelligent digital tools can improve food donation
-        coordination and support communities.
-      </p>
+      <label class="eyebrow">OUR PURPOSE</label><h2>Less waste. More care.</h2>
+      <p>FoodBridge AI is a school exhibition project exploring how intelligent digital tools can improve food donation coordination and support communities.</p>
     </div>
-
-    <div class="values">
-      <b>Connect</b>
-      <span>Food donors</span>
-
-      <b>Coordinate</b>
-      <span>NGOs & volunteers</span>
-
-      <b>Encourage</b>
-      <span>Responsible sharing</span>
-    </div>
-
+    <div class="values"><b>Connect</b><span>Food donors</span><b>Coordinate</b><span>NGOs &amp; volunteers</span><b>Encourage</b><span>Responsible sharing</span></div>
   </section>
-
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
-
-    <a class="brand footbrand" href="#">
-      <b>FB</b>
-      <span>
-        FoodBridge <i>AI</i>
-        <small>Save Food. Share Hope.</small>
-      </span>
-    </a>
-
+    <a class="brand footbrand" href="#"><b>FB</b><span>FoodBridge <i>AI</i><small>Save Food. Share Hope.</small></span></a>
     <p>Built for a better-connected community.</p>
-
-    <div class="developer">
-      Developed by
-      <strong>Mohammad Asad Noori</strong>
-    </div>
-
-    <small>
-      © <span id="year"></span> FoodBridge AI · School Exhibition Project
-    </small>
-
+    <div class="developer">Developed by <strong>Mohammad Asad Noori</strong></div>
+    <small>© <span id="year"></span> FoodBridge AI · School Exhibition Project</small>
   </div>
 </footer>
 
-<!-- NGO DIALOG -->
 <dialog id="ngoDialog">
-
-  <form method="dialog" class="close">
-    <button type="submit" aria-label="Close">×</button>
-  </form>
-
-  <h3>♡ NGO Registration</h3>
-  <p>Submit your organisation details for review.</p>
-
+  <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
+  <h3>♡ NGO Registration</h3><p>Submit your organisation details for review.</p>
   <form id="ngoForm" class="grid">
-
-    <label class="wide">
-      Organisation name
-      <input name="name" required maxlength="150">
-    </label>
-
-    <label>
-      Contact person
-      <input name="person" required maxlength="100">
-    </label>
-
-    <label>
-      Phone
-      <input name="phone" type="tel" required maxlength="25">
-    </label>
-
-    <label class="wide">
-      Email address
-      <input
-        name="email"
-        type="email"
-        required
-        maxlength="254"
-        placeholder="organisation@example.com"
-      >
-    </label>
-
-    <label class="wide">
-      Area / full address
-      <input name="area" required>
-    </label>
-
-    <label>
-      City
-      <input name="city" required>
-    </label>
-
-    <label>
-      State
-      <input name="state" required>
-    </label>
-
-    <label class="wide">
-      Organisation work
-      <textarea name="work" rows="3"></textarea>
-    </label>
-
-    <label class="wide consent">
-      <input type="checkbox" required>
-      I confirm the information is accurate and understand
-      registration is subject to verification.
-    </label>
-
-    <button class="btn wide" type="submit">
-      Submit for verification →
-    </button>
-
+    <label class="wide">Organisation name<input name="name" required maxlength="150"></label>
+    <label>Contact person<input name="person" required maxlength="100"></label>
+    <label>Phone<input name="phone" type="tel" required maxlength="25"></label>
+    <label class="wide">Email address<input name="email" type="email" required maxlength="254" placeholder="organisation@example.com"></label>
+    <label class="wide">Area / full address<input name="area" required maxlength="250"></label>
+    <label>City<input name="city" required maxlength="100"></label>
+    <label>State<input name="state" required maxlength="100"></label>
+    <label class="wide">Organisation work<textarea name="work" rows="3" maxlength="1500"></textarea></label>
+    <label class="wide consent"><input type="checkbox" required>I confirm the information is accurate and understand registration is subject to verification.</label>
+    <button class="btn wide" type="submit">Submit for verification →</button>
   </form>
-
 </dialog>
 
-<!-- DONATION REQUEST DIALOG -->
 <dialog id="requestDialog">
-
-  <form method="dialog" class="close">
-    <button type="submit" aria-label="Close">×</button>
-  </form>
-
+  <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
   <div id="requestContent"></div>
-
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
-
-<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- PROJECT CONFIGURATION -->
 <script src="config.js"></script>
-
-<!-- PROJECT APPLICATION -->
-<script src="app.js?v=2"></script>
-
+<script src="app.js?v=3"></script>
 </body>
 </html>
-  

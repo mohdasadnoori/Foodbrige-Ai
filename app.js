@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const $ = (s, root = document) => root.querySelector(s);
+  const $ = (selector, root = document) => root.querySelector(selector);
   const config = window.FOODBRIDGE_CONFIG || {};
   let db = null;
   let listings = [];
@@ -16,91 +16,111 @@
 
   function toast(message) {
     const el = $("#toast");
-    if (!el) { alert(message); return; }
+    if (!el) { window.alert(message); return; }
     el.textContent = message;
     el.classList.add("show");
-    clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => el.classList.remove("show"), 4500);
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(() => el.classList.remove("show"), 4500);
   }
 
-  function esc(v) {
-    return String(v ?? "").replace(/[&<>"']/g, c =>
-      ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]
-    );
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
   }
 
   function value(form, name) {
-    return String(form.elements.namedItem(name)?.value || "").trim();
+    const field = form.elements.namedItem(name);
+    return String(field?.value ?? "").trim();
   }
 
-  function iso(value) {
-    if (!value) return null;
-    const d = new Date(value);
-    return Number.isNaN(d.getTime()) ? null : d.toISOString();
+  function toISO(localDateTime) {
+    if (!localDateTime) return null;
+    const date = new Date(localDateTime);
+    return Number.isNaN(date.getTime()) ? null : date.toISOString();
   }
 
-  function openDialog(d) {
-    if (!d) return;
-    if (typeof d.showModal === "function") {
-      if (!d.open) d.showModal();
+  function formatDate(dateValue) {
+    if (!dateValue) return "Not specified";
+    const date = new Date(dateValue);
+    return Number.isNaN(date.getTime()) ? "Not specified" : date.toLocaleString();
+  }
+
+  function openDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
     } else {
-      d.hidden = false;
-      d.classList.add("open");
+      dialog.hidden = false;
+      dialog.classList.add("open");
     }
   }
 
-  function closeDialog(d) {
-    if (!d) return;
-    if (typeof d.close === "function" && d.open) d.close();
-    else { d.hidden = true; d.classList.remove("open"); }
+  function closeDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else {
+      dialog.hidden = true;
+      dialog.classList.remove("open");
+    }
   }
 
-  // Register UI handlers even if the Supabase connection fails.
   function bindUI() {
     $("#menuToggle")?.addEventListener("click", () => $("#nav")?.classList.toggle("open"));
-    $("#nav")?.querySelectorAll("a").forEach(a =>
-      a.addEventListener("click", () => $("#nav")?.classList.remove("open"))
-    );
+    $("#nav")?.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => $("#nav")?.classList.remove("open"));
+    });
 
     $("#openNgo")?.addEventListener("click", () => openDialog(ngoDialog));
-    [ngoDialog, requestDialog].forEach(d => d?.addEventListener("click", e => {
-      if (e.target === d) closeDialog(d);
-    }));
+    [ngoDialog, requestDialog].forEach(dialog => {
+      dialog?.addEventListener("click", event => {
+        if (event.target === dialog) closeDialog(dialog);
+      });
+    });
 
     foodForm?.addEventListener("submit", submitFood);
     ngoForm?.addEventListener("submit", submitNGO);
-
     $("#search")?.addEventListener("input", renderListings);
     $("#category")?.addEventListener("change", renderListings);
     $("#status")?.addEventListener("change", renderListings);
 
-    $("#year") && ($("#year").textContent = new Date().getFullYear());
+    const year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    // Default pickup start to the current local time; user can change it.
+    const pickupFrom = foodForm?.elements.namedItem("pickupFrom");
+    if (pickupFrom && !pickupFrom.value) {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      pickupFrom.value = now.toISOString().slice(0, 16);
+    }
   }
 
   function connectSupabase() {
     const url = config.supabaseUrl;
     const key = config.supabaseAnonKey;
-
     if (!url || !key) throw new Error("Supabase URL/key missing in config.js.");
     if (!window.supabase?.createClient) throw new Error("Supabase JS library did not load.");
-
     db = window.supabase.createClient(url, key);
   }
 
-  async function submitFood(e) {
-    e.preventDefault();
+  async function submitFood(event) {
+    event.preventDefault();
     if (!db) return toast("Database connection is not ready. Please refresh and try again.");
 
     const form = foodForm;
-    const btn = form.querySelector('[type="submit"]');
-    const old = btn.textContent;
-    btn.disabled = true; btn.textContent = "Submitting...";
+    const button = form.querySelector('[type="submit"]');
+    const originalText = button.textContent;
 
     const quantity = Number(value(form, "quantity"));
+    const pickupStart = toISO(value(form, "pickupFrom"));
+    const pickupEnd = toISO(value(form, "until"));
+    const preparedAt = toISO(value(form, "preparedAt"));
+
     const row = {
       donor_name: value(form, "donor"),
       event_name: null,
-      food_title: value(form, "category") + " surplus food",
+      food_title: value(form, "foodTitle"),
       food_category: value(form, "category"),
       description: value(form, "notes") || null,
       quantity,
@@ -108,38 +128,60 @@
       area: value(form, "area"),
       city: value(form, "city"),
       state: value(form, "state"),
-      pickup_start_at: null,
-      pickup_end_at: iso(value(form, "until")),
+      pickup_start_at: pickupStart,
+      pickup_end_at: pickupEnd,
       donor_phone: value(form, "phone"),
-      food_prepared_at: iso(value(form, "preparedAt")),
+      food_prepared_at: preparedAt,
       listing_status: "pending"
     };
 
     try {
-      if (!row.donor_name || !row.food_category || !row.area || !row.city ||
-          !row.state || !row.donor_phone || !Number.isFinite(quantity) || quantity <= 0) {
+      if (!row.donor_name || !row.food_title || !row.food_category ||
+          !row.area || !row.city || !row.state || !row.donor_phone) {
         throw new Error("Please complete all required food details.");
       }
+      if (!Number.isFinite(quantity) || quantity <= 0) {
+        throw new Error("Enter a valid food quantity greater than zero.");
+      }
+      if (!pickupStart || !pickupEnd) {
+        throw new Error("Please select both pickup start and available-until times.");
+      }
+      if (new Date(pickupEnd).getTime() <= new Date(pickupStart).getTime()) {
+        throw new Error("Available-until time must be later than pickup start time.");
+      }
+      if (value(form, "preparedAt") && !preparedAt) {
+        throw new Error("Please enter a valid food preparation date and time.");
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
       const { error } = await db.from("food_listings").insert(row);
       if (error) throw error;
+
       form.reset();
+      const startField = form.elements.namedItem("pickupFrom");
+      if (startField) {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        startField.value = now.toISOString().slice(0, 16);
+      }
       toast("Food listing submitted. It will appear after admin approval.");
-    } catch (err) {
-      console.error("Food submission:", err);
-      toast("Food listing failed: " + (err.message || "Unknown error"));
+    } catch (error) {
+      console.error("Food submission:", error);
+      toast("Food listing failed: " + (error.message || "Unknown error"));
     } finally {
-      btn.disabled = false; btn.textContent = old;
+      button.disabled = false;
+      button.textContent = originalText;
     }
   }
 
-  async function submitNGO(e) {
-    e.preventDefault();
+  async function submitNGO(event) {
+    event.preventDefault();
     if (!db) return toast("Database connection is not ready. Please refresh and try again.");
 
     const form = ngoForm;
-    const btn = form.querySelector('[type="submit"]');
-    const old = btn.textContent;
-    btn.disabled = true; btn.textContent = "Submitting...";
+    const button = form.querySelector('[type="submit"]');
+    const originalText = button.textContent;
 
     const row = {
       ngo_name: value(form, "name"),
@@ -158,16 +200,21 @@
           !row.address || !row.city || !row.state) {
         throw new Error("Please complete all required NGO details.");
       }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
       const { error } = await db.from("ngos").insert(row);
       if (error) throw error;
+
       form.reset();
       closeDialog(ngoDialog);
       toast("NGO registration submitted successfully. Verification is pending.");
-    } catch (err) {
-      console.error("NGO registration:", err);
-      toast("NGO registration failed: " + (err.message || "Unknown error"));
+    } catch (error) {
+      console.error("NGO registration:", error);
+      toast("NGO registration failed: " + (error.message || "Unknown error"));
     } finally {
-      btn.disabled = false; btn.textContent = old;
+      button.disabled = false;
+      button.textContent = originalText;
     }
   }
 
@@ -176,106 +223,143 @@
     listingsBox.innerHTML = '<div class="empty"><h3>Loading food listings...</h3><p>Please wait.</p></div>';
 
     try {
+      // This view should expose only admin-approved listings to public visitors.
       const { data, error } = await db.from("public_food_listings")
-        .select("*").order("created_at", { ascending: false });
+        .select("*")
+        .order("created_at", { ascending: false });
       if (error) throw error;
-      listings = data || [];
+
+      const now = Date.now();
+      listings = (data || []).filter(item => {
+        if (!item.pickup_end_at) return true;
+        const end = new Date(item.pickup_end_at).getTime();
+        return Number.isFinite(end) && end > now;
+      });
       renderListings();
-    } catch (err) {
-      console.error("Food board load:", err);
+    } catch (error) {
+      console.error("Food board load:", error);
       listingsBox.innerHTML =
         '<div class="empty"><h3>Food board temporarily unavailable</h3><p>' +
-        esc(err.message || "Could not load listings.") + '</p></div>';
+        esc(error.message || "Could not load listings.") + '</p></div>';
     }
   }
 
   function renderListings() {
     if (!listingsBox) return;
-    const q = ($("#search")?.value || "").toLowerCase();
-    const cat = $("#category")?.value || "all";
-    const status = ($("#status")?.value || "all").toLowerCase();
+    const query = ($("#search")?.value || "").trim().toLowerCase();
+    const category = $("#category")?.value || "all";
+    const availability = $("#status")?.value || "all";
+    const now = Date.now();
+    const endingSoonLimit = now + (24 * 60 * 60 * 1000);
 
-    const rows = listings.filter(x => {
-      const hay = [x.food_title, x.food_category, x.description, x.area, x.city, x.state, x.donor_name].join(" ").toLowerCase();
-      return hay.includes(q) &&
-        (cat === "all" || x.food_category === cat) &&
-        (status === "all" || status === "available" || status === "limited");
+    const rows = listings.filter(item => {
+      const searchable = [
+        item.food_title, item.food_category, item.description, item.area,
+        item.city, item.state, item.donor_name, item.event_name
+      ].join(" ").toLowerCase();
+
+      const end = item.pickup_end_at ? new Date(item.pickup_end_at).getTime() : null;
+      const isEndingSoon = Number.isFinite(end) && end <= endingSoonLimit;
+
+      return searchable.includes(query) &&
+        (category === "all" || item.food_category === category) &&
+        (availability === "all" ||
+          (availability === "available" && !isEndingSoon) ||
+          (availability === "ending" && isEndingSoon));
     });
 
     if (!rows.length) {
-      listingsBox.innerHTML = '<div class="empty"><h3>No approved food listings yet</h3><p>Approved donations will appear here.</p></div>';
+      listingsBox.innerHTML =
+        '<div class="empty"><h3>No approved food listings found</h3><p>Try changing the search or filters. New approved donations will appear here.</p></div>';
       return;
     }
 
-    listingsBox.innerHTML = rows.map(x => `
-      <article class="card">
-        <div class="cardtop">🍱<span class="tag">${esc(x.food_category)}</span><span class="avail">Available</span></div>
-        <div class="cardbody">
-          <h3>${esc(x.food_title)}</h3>
-          <p class="meta">${esc(x.description || "Surplus food available for collection.")}</p>
-          <div class="meta">
-            Quantity: ${esc(x.quantity)} ${esc(x.quantity_unit)}<br>
-            Location: ${esc(x.area)}, ${esc(x.city)}, ${esc(x.state)}<br>
-            ${x.pickup_end_at ? "Pickup until: " + esc(new Date(x.pickup_end_at).toLocaleString()) : ""}
+    listingsBox.innerHTML = rows.map(item => {
+      const end = item.pickup_end_at ? new Date(item.pickup_end_at).getTime() : null;
+      const endingSoon = Number.isFinite(end) && end <= endingSoonLimit;
+      return `
+        <article class="card">
+          <div class="cardtop">
+            🍱
+            <span class="tag">${esc(item.food_category || "Food")}</span>
+            <span class="avail">${endingSoon ? "Ending soon" : "Available"}</span>
           </div>
-          <button type="button" class="btn request-food" data-id="${esc(x.id)}">Request Food</button>
-        </div>
-      </article>`).join("");
+          <div class="cardbody">
+            <h3>${esc(item.food_title || item.food_category || "Food donation")}</h3>
+            <p class="meta">${esc(item.description || "Surplus food available for collection.")}</p>
+            <div class="meta">
+              Quantity: ${esc(item.quantity)} ${esc(item.quantity_unit)}<br>
+              Location: ${esc(item.area)}, ${esc(item.city)}, ${esc(item.state)}<br>
+              Pickup from: ${esc(formatDate(item.pickup_start_at))}<br>
+              Available until: ${esc(formatDate(item.pickup_end_at))}
+            </div>
+            <button type="button" class="btn request-food" data-id="${esc(item.id)}">Request Food</button>
+          </div>
+        </article>`;
+    }).join("");
 
-    listingsBox.querySelectorAll(".request-food").forEach(btn =>
-      btn.addEventListener("click", () => {
-        const item = listings.find(x => x.id === btn.dataset.id);
+    listingsBox.querySelectorAll(".request-food").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = listings.find(entry => String(entry.id) === String(button.dataset.id));
         if (item) showRequestForm(item);
-      })
-    );
+      });
+    });
   }
 
   function showRequestForm(item) {
+    if (!requestContent || !requestDialog) return;
     requestContent.innerHTML = `
       <h3>Request Food</h3>
-      <p><b>${esc(item.food_title)}</b> — ${esc(item.quantity)} ${esc(item.quantity_unit)} available</p>
+      <p><b>${esc(item.food_title || item.food_category)}</b> — ${esc(item.quantity)} ${esc(item.quantity_unit)} available</p>
       <form id="donationRequestForm" class="grid">
         <label class="wide">Your name<input name="requesterName" required maxlength="100"></label>
         <label class="wide">NGO / organisation<input name="organisation" required maxlength="150"></label>
-        <label class="wide">Email<input name="email" type="email"></label>
-        <label class="wide">Phone<input name="phone" type="tel"></label>
+        <label class="wide">Email<input name="email" type="email" maxlength="254"></label>
+        <label class="wide">Phone<input name="phone" type="tel" maxlength="25"></label>
         <label class="wide">Required quantity (${esc(item.quantity_unit)})<input name="quantity" type="number" min="0.01" max="${esc(item.quantity)}" step="0.01" required></label>
-        <label class="wide">Message<textarea name="message" rows="3"></textarea></label>
-        <p class="wide meta">Your request will be reviewed. Submission does not confirm collection.</p>
+        <label class="wide">Message<textarea name="message" rows="3" maxlength="1500"></textarea></label>
+        <p class="wide meta">Enter at least one contact method. Your request will be reviewed; submission does not confirm collection.</p>
         <button class="btn wide" type="submit">Submit Request</button>
       </form>`;
-    openDialog(requestDialog);
 
-    $("#donationRequestForm")?.addEventListener("submit", async e => {
-      e.preventDefault();
+    openDialog(requestDialog);
+    $("#donationRequestForm")?.addEventListener("submit", async event => {
+      event.preventDefault();
       if (!db) return toast("Database connection is not ready.");
-      const f = e.currentTarget;
-      const b = f.querySelector('[type="submit"]');
-      const old = b.textContent;
-      const email = value(f, "email"), phone = value(f, "phone");
-      const qty = Number(value(f, "quantity"));
+
+      const form = event.currentTarget;
+      const button = form.querySelector('[type="submit"]');
+      const originalText = button.textContent;
+      const email = value(form, "email");
+      const phone = value(form, "phone");
+      const quantity = Number(value(form, "quantity"));
+
       if (!email && !phone) return toast("Enter an email address or phone number.");
-      if (!Number.isFinite(qty) || qty <= 0 || qty > Number(item.quantity))
-        return toast("Enter a valid quantity.");
-      b.disabled = true; b.textContent = "Submitting...";
+      if (!Number.isFinite(quantity) || quantity <= 0 || quantity > Number(item.quantity)) {
+        return toast("Enter a valid quantity within the available amount.");
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
       try {
         const { error } = await db.rpc("submit_donation_request", {
           p_food_listing_id: item.id,
-          p_requester_name: value(f, "requesterName"),
-          p_requester_organisation: value(f, "organisation"),
+          p_requester_name: value(form, "requesterName"),
+          p_requester_organisation: value(form, "organisation"),
           p_requester_email: email || null,
           p_requester_phone: phone || null,
-          p_requested_quantity: qty,
-          p_message: value(f, "message") || null
+          p_requested_quantity: quantity,
+          p_message: value(form, "message") || null
         });
         if (error) throw error;
         closeDialog(requestDialog);
         toast("Donation request submitted. It is pending review.");
-      } catch (err) {
-        console.error("Donation request:", err);
-        toast("Request failed: " + (err.message || "Unknown error"));
+      } catch (error) {
+        console.error("Donation request:", error);
+        toast("Request failed: " + (error.message || "Unknown error"));
       } finally {
-        b.disabled = false; b.textContent = old;
+        button.disabled = false;
+        button.textContent = originalText;
       }
     });
   }
@@ -285,15 +369,19 @@
     try {
       connectSupabase();
       loadListings();
-    } catch (err) {
-      console.error("FoodBridge initialization:", err);
-      if (listingsBox) listingsBox.innerHTML =
-        '<div class="empty"><h3>Connection problem</h3><p>' + esc(err.message) + '</p></div>';
-      toast(err.message);
+    } catch (error) {
+      console.error("FoodBridge initialization:", error);
+      if (listingsBox) {
+        listingsBox.innerHTML = '<div class="empty"><h3>Connection problem</h3><p>' +
+          esc(error.message) + '</p></div>';
+      }
+      toast(error.message);
     }
   }
 
-  if (document.readyState === "loading")
+  if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
-  else start();
+  } else {
+    start();
+  }
 })();
