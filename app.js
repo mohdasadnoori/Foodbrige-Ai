@@ -10,6 +10,7 @@
   const foodForm = $("#foodForm");
   const ngoForm = $("#ngoForm");
   const listingsBox = $("#listings");
+  const foodDialog = $("#foodDialog");
   const ngoDialog = $("#ngoDialog");
   const requestDialog = $("#requestDialog");
   const helpRequestDialog = $("#helpRequestDialog");
@@ -73,9 +74,14 @@
       link.addEventListener("click", () => $("#nav")?.classList.remove("open"));
     });
 
+    $("#openFoodForm")?.addEventListener("click", () => openDialog(foodDialog));
+    $("#openFoodFormNav")?.addEventListener("click", () => {
+      $("#nav")?.classList.remove("open");
+      openDialog(foodDialog);
+    });
     $("#openNgo")?.addEventListener("click", () => openDialog(ngoDialog));
     $("#openHelpRequest")?.addEventListener("click", () => openDialog(helpRequestDialog));
-    [ngoDialog, requestDialog, helpRequestDialog].forEach(dialog => {
+    [foodDialog, ngoDialog, requestDialog, helpRequestDialog].forEach(dialog => {
       dialog?.addEventListener("click", event => {
         if (event.target === dialog) closeDialog(dialog);
       });
@@ -163,6 +169,7 @@
       if (error) throw error;
 
       form.reset();
+      closeDialog(foodDialog);
       const startField = form.elements.namedItem("pickupFrom");
       if (startField) {
         const now = new Date();

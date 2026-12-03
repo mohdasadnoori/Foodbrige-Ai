@@ -11,3 +11,50 @@
 .action-copy small{font-size:11px;line-height:1.5;color:#e1f0e7}
 .action-arrow{font-size:22px}
 @media(max-width:600px){.action-options{grid-template-columns:1fr;gap:11px;padding-top:20px;padding-bottom:20px}.action-box{min-height:96px;padding:16px}.action-copy strong{font-size:15px}}
+
+
+/* Surplus food form opens only when the user selects List Your Surplus. */
+.food-dialog {
+  width: min(760px, calc(100% - 24px));
+  max-height: 90vh;
+  padding: 24px;
+}
+.food-dialog > h3 {
+  font: 800 19px Manrope, Arial, sans-serif;
+  margin: 4px 0 6px;
+}
+.food-dialog > p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+.food-dialog .form {
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+.food-dialog .close {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 4px;
+}
+.food-dialog .close button {
+  border: 0;
+  background: var(--p);
+  color: var(--g);
+  border-radius: 8px;
+  font-size: 23px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+.navbtn {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+@media (max-width: 600px) {
+  .food-dialog { padding: 17px; }
+  .food-dialog .grid { grid-template-columns: 1fr; }
+  .food-dialog .grid .wide { grid-column: auto; }
+}

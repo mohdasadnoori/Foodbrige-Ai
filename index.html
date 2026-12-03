@@ -25,7 +25,7 @@
     <a href="#available">Find Food</a>
     <a href="#how">How it works</a>
     <a href="#ngo">NGO Registration</a>
-    <a class="navbtn" href="#list-food">List Food ↗</a>
+    <button class="navbtn" id="openFoodFormNav" type="button">List Food ↗</button>
   <a href="admin.html">Admin</a>
   </nav>
 </header>
@@ -52,11 +52,11 @@
   </section>
 
   <section class="wrap action-options" aria-label="FoodBridge actions">
-    <a class="action-box" href="#list-food">
+    <button class="action-box" id="openFoodForm" type="button">
       <span class="action-icon">＋</span>
       <span class="action-copy"><strong>List Your Surplus</strong><small>Have extra food? List it so an organisation can collect it.</small></span>
       <span class="action-arrow">↗</span>
-    </a>
+    </button>
     <button class="action-box" id="openHelpRequest" type="button">
       <span class="action-icon">♡</span>
       <span class="action-copy"><strong>Donation / Help Request</strong><small>Need food, education, medical or other support? Tell us what you need.</small></span>
@@ -92,19 +92,57 @@
     <p class="notice"><b>Food safety:</b> Every donation must be checked for freshness, preparation, storage, allergens and safe transportation before collection.</p>
   </section>
 
-  <section class="band" id="list-food">
-    <div class="wrap split">
-      <div>
-        <label class="eyebrow">HAVE SURPLUS FOOD?</label>
-        <h2>Turn extra food<br>into <em>shared good.</em></h2>
-        <p>Restaurants, event organisers, hostels and community groups can list suitable surplus food so receiving organisations can find it.</p>
-        <ul>
-          <li>Simple food listing form</li><li>Pickup details and availability window</li>
-          <li>Food-safety information checklist</li>
-        </ul>
-      </div>
+  
 
-      <form id="foodForm" class="form">
+  <section class="wrap section" id="ngo">
+    <div class="ngo">
+      <div class="heart">♡</div>
+      <div>
+        <label class="eyebrow">FOR NON-PROFIT ORGANISATIONS</label>
+        <h2>Are you an NGO or community group?</h2>
+        <p>Register your organisation so it can be reviewed for suitable food donation matches.</p>
+      </div>
+      <button class="outline" id="openNgo" type="button">Register your NGO →</button>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <div class="heading center"><div>
+      <label class="eyebrow">A SIMPLE CONNECTION</label>
+      <h2>How FoodBridge <em>works</em></h2>
+      <p>A clear process from listing surplus food to coordinating collection.</p>
+    </div></div>
+    <div class="steps">
+      <article><b>01</b><div>🍱</div><h3>Food is listed</h3><p>A donor shares food, quantity, location and pickup window.</p></article>
+      <article><b>02</b><div>✦</div><h3>Suitable match</h3><p>The system suggests matches using quantity, category, area and timing.</p></article>
+      <article><b>03</b><div>🤝</div><h3>NGO coordinates</h3><p>A receiving organisation checks details and coordinates collection.</p></article>
+      <article><b>04</b><div>🌱</div><h3>Impact is recorded</h3><p>Completed donations help track food shared through the platform.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap about">
+    <div>
+      <label class="eyebrow">OUR PURPOSE</label><h2>Less waste. More care.</h2>
+      <p>FoodBridge connects surplus food donors, verified NGOs and community organisations to make food sharing more organised and accessible.</p>
+    </div>
+    <div class="values"><b>Connect</b><span>Food donors</span><b>Coordinate</b><span>NGOs &amp; volunteers</span><b>Encourage</b><span>Responsible sharing</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand footbrand" href="#"><b>FB</b><span>FoodBridge<small>Save Food. Share Hope.</small></span></a>
+    <p>Built for a better-connected community.</p>
+    <div class="developer">Developed by <strong>Mohammad Asad Noori</strong></div>
+    <small>© <span id="year"></span> FoodBridge</small>
+  </div>
+</footer>
+
+<dialog id="foodDialog" class="food-dialog">
+  <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
+  <h3>＋ List Your Surplus</h3>
+  <p>Share the details of your surplus food so an organisation can request it.</p>
+  <form id="foodForm" class="form">
         <h3>＋ List surplus food</h3>
         <p>Share the basic details of your donation.</p>
         <div class="grid">
@@ -159,52 +197,7 @@
         <button class="btn full" type="submit">Submit food listing →</button>
         <small>Submitting a listing does not certify food safety. Suitability must be checked before collection.</small>
       </form>
-    </div>
-  </section>
-
-  <section class="wrap section" id="ngo">
-    <div class="ngo">
-      <div class="heart">♡</div>
-      <div>
-        <label class="eyebrow">FOR NON-PROFIT ORGANISATIONS</label>
-        <h2>Are you an NGO or community group?</h2>
-        <p>Register your organisation so it can be reviewed for suitable food donation matches.</p>
-      </div>
-      <button class="outline" id="openNgo" type="button">Register your NGO →</button>
-    </div>
-  </section>
-
-  <section class="wrap section" id="how">
-    <div class="heading center"><div>
-      <label class="eyebrow">A SIMPLE CONNECTION</label>
-      <h2>How FoodBridge <em>works</em></h2>
-      <p>A clear process from listing surplus food to coordinating collection.</p>
-    </div></div>
-    <div class="steps">
-      <article><b>01</b><div>🍱</div><h3>Food is listed</h3><p>A donor shares food, quantity, location and pickup window.</p></article>
-      <article><b>02</b><div>✦</div><h3>Suitable match</h3><p>The system suggests matches using quantity, category, area and timing.</p></article>
-      <article><b>03</b><div>🤝</div><h3>NGO coordinates</h3><p>A receiving organisation checks details and coordinates collection.</p></article>
-      <article><b>04</b><div>🌱</div><h3>Impact is recorded</h3><p>Completed donations help track food shared through the platform.</p></article>
-    </div>
-  </section>
-
-  <section class="wrap about">
-    <div>
-      <label class="eyebrow">OUR PURPOSE</label><h2>Less waste. More care.</h2>
-      <p>FoodBridge connects surplus food donors, verified NGOs and community organisations to make food sharing more organised and accessible.</p>
-    </div>
-    <div class="values"><b>Connect</b><span>Food donors</span><b>Coordinate</b><span>NGOs &amp; volunteers</span><b>Encourage</b><span>Responsible sharing</span></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <a class="brand footbrand" href="#"><b>FB</b><span>FoodBridge<small>Save Food. Share Hope.</small></span></a>
-    <p>Built for a better-connected community.</p>
-    <div class="developer">Developed by <strong>Mohammad Asad Noori</strong></div>
-    <small>© <span id="year"></span> FoodBridge</small>
-  </div>
-</footer>
+</dialog>
 
 <dialog id="ngoDialog">
   <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
