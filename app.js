@@ -1,4 +1,4 @@
-/* FOODBRIDGE AI | Developed by Mohammad Asad Noori */
+/* FOODBRIDGE | Developed by Mohammad Asad Noori */
 (() => {
   "use strict";
 

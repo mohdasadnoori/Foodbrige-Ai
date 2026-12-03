@@ -1,6 +1,6 @@
 
 -- ==========================================
--- FOODBRIDGE AI
+-- FOODBRIDGE
 -- Database Schema
 -- Developed by Mohammad Asad Noori
 -- ==========================================
@@ -160,5 +160,5 @@ revoke all on public.public_food_listings from anon, public;
 grant select on public.public_food_listings to anon;
 
 -- ==========================================
--- FOODBRIDGE AI DATABASE SCHEMA COMPLETE
+-- FOODBRIDGE DATABASE SCHEMA COMPLETE
 -- ==========================================

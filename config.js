@@ -1,5 +1,5 @@
 
-// FoodBridge AI - Supabase Configuration
+// FoodBridge - Supabase Configuration
 // Developed by Mohammad Asad Noori
 
 window.FOODBRIDGE_CONFIG = {
