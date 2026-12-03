@@ -37,7 +37,6 @@
       <h1>Good food deserves<br><em>a better destination.</em></h1>
       <p>Discover available food donations from events and local organisations. Help useful food reach people and communities who need it.</p>
       <a class="btn" href="#available">Explore available food →</a>
-      <a class="btn pale" href="#list-food">Share surplus food</a>
       <small class="note">✓ Browse available listings without creating an account.</small>
     </div>
     <div class="heroart">
@@ -50,6 +49,19 @@
   <section class="strip wrap">
     <span>01　Find available food</span><span>02　Register your NGO</span>
     <span>03　List event surplus</span><span>04　Coordinate collection</span>
+  </section>
+
+  <section class="wrap action-options" aria-label="FoodBridge actions">
+    <a class="action-box" href="#list-food">
+      <span class="action-icon">＋</span>
+      <span class="action-copy"><strong>List Your Surplus</strong><small>Have extra food? List it so an organisation can collect it.</small></span>
+      <span class="action-arrow">↗</span>
+    </a>
+    <button class="action-box" id="openHelpRequest" type="button">
+      <span class="action-icon">♡</span>
+      <span class="action-copy"><strong>Donation / Help Request</strong><small>Need food, education, medical or other support? Tell us what you need.</small></span>
+      <span class="action-arrow">↗</span>
+    </button>
   </section>
 
   <section class="wrap section" id="available">
@@ -211,6 +223,32 @@
   </form>
 </dialog>
 
+<dialog id="helpRequestDialog">
+  <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
+  <h3>♡ Donation / Help Request</h3>
+  <p>Share what kind of support you need. Your request will be reviewed by FoodBridge.</p>
+  <form id="helpRequestForm" class="grid">
+    <label class="wide">Full name<input name="fullName" required maxlength="100" autocomplete="name"></label>
+    <label>Contact number<input name="phone" type="tel" required maxlength="25" autocomplete="tel"></label>
+    <label>Email (optional)<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+    <label class="wide">Type of help needed
+      <select name="helpCategory" required>
+        <option value="">Choose type of help</option>
+        <option>Food and Ration</option><option>Education Support</option>
+        <option>Medical Assistance</option><option>Clothes and Essentials</option>
+        <option>Shelter Assistance</option><option>Financial Assistance</option>
+        <option>Other Help</option>
+      </select>
+    </label>
+    <label>City<input name="city" required maxlength="100"></label>
+    <label>Area / locality<input name="area" required maxlength="150"></label>
+    <label class="wide">How many people need help?<input name="peopleCount" type="number" min="1" max="10000" value="1" required></label>
+    <label class="wide">Describe the help you need<textarea name="details" rows="4" required maxlength="2000" placeholder="Please explain your situation and what support is needed."></textarea></label>
+    <label class="wide consent"><input type="checkbox" required>I confirm these details are accurate and agree that authorised FoodBridge admins and NGOs may use my contact details to coordinate this request.</label>
+    <button class="btn wide" type="submit">Submit Help Request →</button>
+  </form>
+</dialog>
+
 <dialog id="requestDialog">
   <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
   <div id="requestContent"></div>
@@ -219,6 +257,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

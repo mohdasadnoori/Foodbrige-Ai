@@ -12,6 +12,8 @@
   const listingsBox = $("#listings");
   const ngoDialog = $("#ngoDialog");
   const requestDialog = $("#requestDialog");
+  const helpRequestDialog = $("#helpRequestDialog");
+  const helpRequestForm = $("#helpRequestForm");
   const requestContent = $("#requestContent");
 
   function toast(message) {
@@ -72,7 +74,8 @@
     });
 
     $("#openNgo")?.addEventListener("click", () => openDialog(ngoDialog));
-    [ngoDialog, requestDialog].forEach(dialog => {
+    $("#openHelpRequest")?.addEventListener("click", () => openDialog(helpRequestDialog));
+    [ngoDialog, requestDialog, helpRequestDialog].forEach(dialog => {
       dialog?.addEventListener("click", event => {
         if (event.target === dialog) closeDialog(dialog);
       });
@@ -80,6 +83,7 @@
 
     foodForm?.addEventListener("submit", submitFood);
     ngoForm?.addEventListener("submit", submitNGO);
+    helpRequestForm?.addEventListener("submit", submitHelpRequest);
     $("#search")?.addEventListener("input", renderListings);
     $("#category")?.addEventListener("change", renderListings);
     $("#status")?.addEventListener("change", renderListings);
@@ -169,6 +173,48 @@
     } catch (error) {
       console.error("Food submission:", error);
       toast("Food listing failed: " + (error.message || "Unknown error"));
+    } finally {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  }
+
+  async function submitHelpRequest(event) {
+    event.preventDefault();
+    if (!db) return toast("Database connection is not ready. Please refresh and try again.");
+
+    const form = helpRequestForm;
+    const button = form.querySelector('[type="submit"]');
+    const originalText = button.textContent;
+    const row = {
+      requester_name: value(form, "fullName"),
+      requester_phone: value(form, "phone"),
+      requester_email: value(form, "email") || null,
+      help_category: value(form, "helpCategory"),
+      city: value(form, "city"),
+      area: value(form, "area"),
+      people_count: Number(value(form, "peopleCount")),
+      details: value(form, "details"),
+      request_status: "pending"
+    };
+
+    try {
+      if (!row.requester_name || !row.requester_phone || !row.help_category || !row.city || !row.area || !row.details) {
+        throw new Error("Please complete all required details.");
+      }
+      if (!Number.isInteger(row.people_count) || row.people_count < 1 || row.people_count > 10000) {
+        throw new Error("Enter a valid number of people.");
+      }
+      button.disabled = true;
+      button.textContent = "Submitting...";
+      const { error } = await db.from("help_requests").insert(row);
+      if (error) throw error;
+      form.reset();
+      closeDialog(helpRequestDialog);
+      toast("Your help request has been submitted. FoodBridge will review it.");
+    } catch (error) {
+      console.error("Help request:", error);
+      toast("Help request failed: " + (error.message || "Unknown error"));
     } finally {
       button.disabled = false;
       button.textContent = originalText;
