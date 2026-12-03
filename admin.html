@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b4d"><title>FoodBridge AI | Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">FoodBridge <span>AI</span></a><div><span id="adminIdentity"></span><button id="logoutBtn" class="ghost" hidden>Log out</button></div></header>
+<main class="shell">
+<section id="loginPanel" class="login panel">
+<div class="eyebrow">SECURE ADMIN ACCESS</div><h1>Admin sign in</h1><p>Only approved FoodBridge administrators can access this dashboard.</p>
+<form id="loginForm"><label>Email address<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Sign in</button></form><p id="loginMessage" class="message" role="status"></p>
+</section>
+<section id="dashboard" hidden>
+<div class="welcome"><div><div class="eyebrow">CONTROL CENTRE</div><h1>Admin Dashboard</h1><p>Review registrations, food donations and collection requests.</p></div><button id="refreshBtn" class="ghost">↻ Refresh</button></div>
+<div class="stats"><article class="stat"><span>NGOs</span><strong id="ngoCount">—</strong></article><article class="stat"><span>Food listings</span><strong id="foodCount">—</strong></article><article class="stat"><span>Pending approvals</span><strong id="pendingCount">—</strong></article><article class="stat"><span>Donation requests</span><strong id="requestCount">—</strong></article></div>
+<nav class="tabs"><button class="tab active" data-tab="food">Food listings</button><button class="tab" data-tab="ngos">NGOs</button><button class="tab" data-tab="requests">Donation requests</button></nav>
+<div id="panel-food" class="panel section"><div class="sectionhead"><h2>Food listings</h2><select id="foodFilter"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All statuses</option></select></div><div id="foodRows" class="records">Loading…</div></div>
+<div id="panel-ngos" class="panel section" hidden><div class="sectionhead"><h2>NGO registrations</h2><select id="ngoFilter"><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option><option value="all">All statuses</option></select></div><div id="ngoRows" class="records">Loading…</div></div>
+<div id="panel-requests" class="panel section" hidden><div class="sectionhead"><h2>Donation requests</h2><select id="requestFilter"><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="completed">Completed</option><option value="all">All statuses</option></select></div><div id="requestRows" class="records">Loading…</div></div>
+<p class="foot">FoodBridge AI · Developed by Mohammad Asad Noori</p>
+</section>
+</main><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=5"></script><script src="admin.js?v=1"></script>
+</body></html>
