@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b4d">
+<title>FoodBridge | NGO Dashboard</title>
+<link rel="stylesheet" href="ngo.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><span class="mark">FB</span><span>FoodBridge<small>Save Food. Share Hope.</small></span></a>
+  <div class="account"><span id="ngoIdentity">NGO Portal</span><button id="logoutBtn" class="ghost" hidden>Log out</button></div>
+</header>
+<main class="shell">
+<section id="loginPanel" class="panel login">
+  <div class="eyebrow">VERIFIED NGO ACCESS</div><h1>NGO Portal</h1>
+  <p>Sign in using the registered organisation email. We will send a one-time verification code.</p>
+  <form id="otpForm">
+    <label>Registered NGO email<input name="email" type="email" required autocomplete="email" placeholder="name@organisation.org"></label>
+    <button class="primary" type="submit" id="sendOtp">Send OTP</button>
+  </form>
+  <form id="verifyForm" hidden>
+    <label>6-digit email OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" required placeholder="Enter code"></label>
+    <button class="primary" type="submit">Verify &amp; Continue</button>
+  </form>
+  <p id="loginMessage" class="message" role="status"></p>
+  <p class="small">Only Admin-approved NGOs can enter this dashboard. If your registration is still pending, please wait for verification.</p>
+  <a class="back" href="index.html">← Back to FoodBridge</a>
+</section>
+
+<section id="dashboard" hidden>
+  <div class="welcome"><div><div class="eyebrow">NGO WORKSPACE</div><h1 id="welcomeName">Welcome</h1><p>Discover available food and coordinate community assistance.</p></div><button id="refreshBtn" class="ghost">↻ Refresh</button></div>
+  <div class="stats">
+    <article class="stat"><span>Available Food</span><strong id="statFood">0</strong></article>
+    <article class="stat"><span>My Food Requests</span><strong id="statFoodReq">0</strong></article>
+    <article class="stat"><span>Available Help</span><strong id="statHelp">0</strong></article>
+    <article class="stat"><span>Accepted Help</span><strong id="statAccepted">0</strong></article>
+    <article class="stat"><span>Completed Help</span><strong id="statCompleted">0</strong></article>
+  </div>
+  <nav class="tabs" aria-label="NGO dashboard sections">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="food">Available Food</button>
+    <button class="tab" data-tab="foodrequests">My Food Requests</button>
+    <button class="tab" data-tab="help">General Help Requests</button>
+    <button class="tab" data-tab="accepted">Accepted Requests</button>
+    <button class="tab" data-tab="completed">Completed Assistance</button>
+    <button class="tab" data-tab="profile">NGO Profile</button>
+  </nav>
+  <section id="panel-overview" class="panel section">
+    <h2>Dashboard Overview</h2><p class="muted">Your organisation can accept multiple different help requests. Each individual request can be accepted by only one NGO.</p>
+    <div class="quick"><button class="quickbtn" data-goto="food">🍱 Browse available food</button><button class="quickbtn" data-goto="help">🤝 Find people needing help</button><button class="quickbtn" data-goto="accepted">✓ Manage accepted cases</button></div>
+    <div id="overviewNotice" class="notice">Your activity summary will appear here.</div>
+  </section>
+  <section id="panel-food" class="panel section" hidden><div class="sectionhead"><div><h2>Available Food</h2><p class="muted">Approved listings available for collection.</p></div><input id="foodSearch" placeholder="Search food or location"></div><div id="foodRows" class="records">Loading…</div></section>
+  <section id="panel-foodrequests" class="panel section" hidden><div class="sectionhead"><div><h2>My Food Requests</h2><p class="muted">Track food donations requested by your NGO.</p></div><select id="foodReqFilter"><option value="all">All statuses</option><option>pending</option><option>accepted</option><option>rejected</option><option>completed</option></select></div><div id="foodReqRows" class="records">Loading…</div></section>
+  <section id="panel-help" class="panel section" hidden><div class="sectionhead"><div><h2>General Help Requests</h2><p class="muted">Browse requests your NGO may be able to support. Requester contact details stay private until your NGO accepts the case.</p></div><select id="helpSearchCategory"><option value="all">All help types</option><option>Food and Ration</option><option>Education Support</option><option>Medical Assistance</option><option>Clothes and Essentials</option><option>Shelter Assistance</option><option>Financial Assistance</option><option>Other Help</option></select></div><div id="helpRows" class="records">Loading…</div></section>
+  <section id="panel-accepted" class="panel section" hidden><h2>Accepted Requests</h2><p class="muted">Contact information is available here only for cases accepted by your organisation or assigned to it by Admin.</p><div id="acceptedRows" class="records">Loading…</div></section>
+  <section id="panel-completed" class="panel section" hidden><h2>Completed Assistance</h2><p class="muted">Your organisation's completed cases.</p><div id="completedRows" class="records">Loading…</div></section>
+  <section id="panel-profile" class="panel section" hidden><h2>NGO Profile</h2><div id="profileRows" class="profile"></div><p class="small">For corrections to registration details, contact the FoodBridge Admin team.</p></section>
+  <p class="foot">FoodBridge · Developed by Mohammad Asad Noori</p>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=6"></script><script src="ngo.js?v=1"></script>
+</body></html>
