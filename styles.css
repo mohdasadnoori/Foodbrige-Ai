@@ -58,3 +58,23 @@
   .food-dialog .grid { grid-template-columns: 1fr; }
   .food-dialog .grid .wide { grid-column: auto; }
 }
+
+
+/* NGO dashboard link in the main navigation */
+nav a.portal-link {
+  display: inline-block;
+  background: var(--g);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+}
+nav a.portal-link:hover {
+  filter: brightness(.94);
+}
+@media (max-width: 540px) {
+  nav a.portal-link {
+    text-align: center;
+  }
+}
