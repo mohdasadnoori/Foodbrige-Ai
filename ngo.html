@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#176b4d">
 <title>FoodBridge | NGO Dashboard</title>
-<link rel="stylesheet" href="ngo.css"><link rel="stylesheet" href="features.css?v=2">
+<link rel="stylesheet" href="ngo.css?v=4"><link rel="stylesheet" href="features.css?v=3">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html"><span class="mark">FB</span><span>FoodBridge<small>Save Food. Share Hope.</small></span></a>
-  <div class="account"><span id="ngoIdentity">NGO Portal</span><button id="logoutBtn" class="ghost" hidden>Log out</button></div>
+  <div class="brand-stack"><a class="brand" href="index.html"><span class="mark">FB</span><span>FoodBridge<small>Save Food. Share Hope.</small></span></a><span id="ngoIdentity" class="top-identity">NGO Portal</span></div>
+  <div class="account"><button id="logoutBtn" class="ghost" hidden>Log out</button></div>
 </header>
 <main class="shell">
 <section id="loginPanel" class="panel login">
@@ -64,5 +64,5 @@
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=6"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="features.js?v=2"></script><script src="ngo.js?v=1"></script>
+<script src="config.js?v=6"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="features.js?v=3"></script><script src="ngo.js?v=2"></script>
 </body></html>
