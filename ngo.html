@@ -4,27 +4,45 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#176b4d">
 <title>FoodBridge | NGO Dashboard</title>
-<link rel="stylesheet" href="ngo.css?v=4"><link rel="stylesheet" href="features.css?v=3">
+<link rel="stylesheet" href="ngo.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand-stack"><a class="brand" href="index.html"><span class="mark">FB</span><span>FoodBridge<small>Save Food. Share Hope.</small></span></a><span id="ngoIdentity" class="top-identity">NGO Portal</span></div>
-  <div class="account"><button id="logoutBtn" class="ghost" hidden>Log out</button></div>
+  <a class="brand" href="index.html"><span class="mark">FB</span><span>FoodBridge<small>Save Food. Share Hope.</small></span></a>
+  <div class="account"><span id="ngoIdentity">NGO Portal</span><button id="logoutBtn" class="ghost" hidden>Log out</button></div>
 </header>
 <main class="shell">
 <section id="loginPanel" class="panel login">
-  <div class="eyebrow">VERIFIED NGO ACCESS</div><h1>NGO Portal</h1>
-  <p>Sign in using the registered organisation email. We will send a one-time verification code.</p>
-  <form id="otpForm">
-    <label>Registered NGO email<input name="email" type="email" required autocomplete="email" placeholder="name@organisation.org"></label>
-    <button class="primary" type="submit" id="sendOtp">Send OTP</button>
-  </form>
-  <form id="verifyForm" hidden>
-    <label>6-digit email OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" required placeholder="Enter code"></label>
-    <button class="primary" type="submit">Verify &amp; Continue</button>
+  <div class="eyebrow">NGO ACCESS</div><h1>NGO Portal</h1>
+  <p>Registered NGOs can sign in using their email and password.</p>
+  <form id="passwordLoginForm">
+    <label>Registered NGO email<input name="email" type="email" required autocomplete="username" placeholder="name@organisation.org"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+    <button class="primary" type="submit" id="loginBtn">Login</button>
   </form>
   <p id="loginMessage" class="message" role="status"></p>
-  <p class="small">Only Admin-approved NGOs can enter this dashboard. If your registration is still pending, please wait for verification.</p>
+  <hr style="border:0;border-top:1px solid #e1ebe4;margin:22px 0">
+  <h2>New NGO Registration</h2>
+  <p class="small">Fill in your organisation details and create a password. Email OTP is required only once for verification.</p>
+  <form id="ngoRegisterForm">
+    <label>NGO Name<input name="ngo_name" required maxlength="150"></label>
+    <label>Registration Number (if available)<input name="registration_number" maxlength="100"></label>
+    <label>Representative Name<input name="contact_person" required maxlength="120"></label>
+    <label>Email Address<input name="email" type="email" required autocomplete="email"></label>
+    <label>Mobile Number<input name="phone" type="tel" required maxlength="25"></label>
+    <label>Full Address<input name="address" required maxlength="300"></label>
+    <label>City<input name="city" required maxlength="100"></label>
+    <label>State<input name="state" required maxlength="100"></label>
+    <label>About NGO / Work<input name="description" maxlength="700"></label>
+    <label>Create Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Confirm Password<input name="confirm_password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button class="primary" type="submit" id="registerSendOtp">Send Email OTP</button>
+  </form>
+  <form id="registerVerifyForm" hidden>
+    <label>Email OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" required placeholder="Enter email code"></label>
+    <button class="primary" type="submit">Verify OTP &amp; Submit Registration</button>
+  </form>
+  <p class="small">After registration, Admin will review your NGO. Dashboard access starts only after approval.</p>
   <a class="back" href="index.html">← Back to FoodBridge</a>
 </section>
 
@@ -44,7 +62,7 @@
     <button class="tab" data-tab="help">General Help Requests</button>
     <button class="tab" data-tab="accepted">Accepted Requests</button>
     <button class="tab" data-tab="completed">Completed Assistance</button>
-    <button class="tab" data-tab="profile">NGO Profile</button><button class="tab" data-tab="reports">My Reports</button><button class="tab" data-tab="notifications">Notifications</button>
+    <button class="tab" data-tab="profile">NGO Profile</button>
   </nav>
   <section id="panel-overview" class="panel section">
     <h2>Dashboard Overview</h2><p class="muted">Your organisation can accept multiple different help requests. Each individual request can be accepted by only one NGO.</p>
@@ -57,12 +75,10 @@
   <section id="panel-accepted" class="panel section" hidden><h2>Accepted Requests</h2><p class="muted">Contact information is available here only for cases accepted by your organisation or assigned to it by Admin.</p><div id="acceptedRows" class="records">Loading…</div></section>
   <section id="panel-completed" class="panel section" hidden><h2>Completed Assistance</h2><p class="muted">Your organisation's completed cases.</p><div id="completedRows" class="records">Loading…</div></section>
   <section id="panel-profile" class="panel section" hidden><h2>NGO Profile</h2><div id="profileRows" class="profile"></div><p class="small">For corrections to registration details, contact the FoodBridge Admin team.</p></section>
-  <section id="panel-reports" class="panel section" hidden><div class="sectionhead"><div><h2>My NGO Reports</h2><p>Download activity reports for this verified NGO only.</p></div></div><div class="report-controls"><label>Report period<select id="ngoReportRange"><option value="monthly">This month</option><option value="weekly">Last 7 days</option><option value="custom">Custom range</option><option value="complete">Complete report</option></select></label><label>From<input type="date" id="ngoReportFrom"></label><label>To<input type="date" id="ngoReportTo"></label><button class="primary" id="downloadNgoReport">Download PDF report</button></div><div id="ngoReportSummary" class="impact-grid"><div class="feature-empty">Choose a period and generate your report.</div></div></section>
-  <section id="panel-notifications" class="panel section" hidden><div class="sectionhead"><h2>Notifications</h2><button class="ghost" id="markNgoNotifications">Mark all read</button></div><div id="ngoNotifications" class="records"></div></section>
   <p class="foot">FoodBridge · Developed by Mohammad Asad Noori</p>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=6"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="features.js?v=3"></script><script src="ngo.js?v=2"></script>
+<script src="config.js?v=6"></script><script src="ngo.js?v=2"></script>
 </body></html>
