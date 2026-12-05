@@ -60,21 +60,63 @@
 }
 
 
-/* NGO dashboard link in the main navigation */
-nav a.portal-link {
-  display: inline-block;
-  background: var(--g);
+/* ===== FoodBridge portal navigation buttons ===== */
+nav .portal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   color: #fff;
-  padding: 12px 16px;
-  border-radius: 8px;
   text-decoration: none;
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: .1px;
+  box-shadow: 0 5px 14px rgba(16, 75, 56, .13);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
 }
-nav a.portal-link:hover {
-  filter: brightness(.94);
+nav .portal-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16, 75, 56, .2);
+  filter: brightness(1.04);
+}
+nav .portal-link--ngo {
+  background: linear-gradient(135deg, #21865f, #176b4d);
+  border-color: #2d966d;
+}
+nav .portal-link--admin {
+  background: linear-gradient(135deg, #243b32, #102f25);
+  border-color: #527363;
+}
+nav .portal-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.16);
+  font-size: 13px;
+  line-height: 1;
+}
+nav .portal-arrow {
+  font-size: 14px;
+  opacity: .85;
+  margin-left: 1px;
+}
+@media (max-width: 900px) and (min-width: 541px) {
+  nav { gap: 12px; }
+  nav .portal-link { padding: 8px 10px; }
 }
 @media (max-width: 540px) {
-  nav a.portal-link {
-    text-align: center;
+  nav .portal-link {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 12px;
   }
 }
