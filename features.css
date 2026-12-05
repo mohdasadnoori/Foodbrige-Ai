@@ -16,3 +16,67 @@
 .feature-wide-dialog .feature-close{display:flex;justify-content:flex-end;margin:-8px -8px 8px}
 .feature-wide-dialog .feature-close button{border:0;background:#edf4ef;border-radius:9px;padding:4px 10px;font-size:20px}
 @media(max-width:520px){.feature-wide-dialog{width:calc(100% - 34px);max-height:58vh;padding:15px}.feature-wide-dialog .feature-heading{align-items:flex-start;flex-direction:column}.feature-wide-dialog .feedback-grid{grid-template-columns:1fr}}
+
+
+/* HARD FIX: keep the floating dock as a small bottom bar, never a full-screen glass panel. */
+nav.liquid-dock,
+body.has-liquid-dock nav.liquid-dock {
+  position: fixed !important;
+  inset: auto auto max(9px, env(safe-area-inset-bottom)) 50% !important;
+  transform: translateX(-50%) !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 3px !important;
+  width: min(350px, calc(100% - 30px)) !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.86) !important;
+  border-radius: 17px !important;
+  background: rgba(245,251,247,.88) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.25) !important;
+  backdrop-filter: blur(12px) saturate(1.25) !important;
+  box-shadow: 0 5px 16px rgba(14,54,34,.14), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  z-index: 99999 !important;
+}
+nav.liquid-dock::before,
+nav.liquid-dock::after { content: none !important; display: none !important; }
+nav.liquid-dock .dock-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  margin: 0 !important;
+  padding: 3px 2px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  font-size: 8px !important;
+  line-height: 1.05 !important;
+}
+nav.liquid-dock .dock-icon { font-size: 15px !important; line-height: 1 !important; }
+nav.liquid-dock .dock-item.active { transform: none !important; }
+body.has-liquid-dock { padding-bottom: 78px !important; }
+@media (max-width: 520px) {
+  nav.liquid-dock,
+  body.has-liquid-dock nav.liquid-dock {
+    width: min(350px, calc(100% - 28px)) !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    border-radius: 16px !important;
+  }
+  nav.liquid-dock .dock-item { height: 44px !important; min-height: 44px !important; max-height: 44px !important; font-size: 8px !important; }
+}
