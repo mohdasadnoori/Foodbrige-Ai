@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#176b4d">
 <title>FoodBridge | NGO Dashboard</title>
-<link rel="stylesheet" href="ngo.css">
+<link rel="stylesheet" href="ngo.css"><link rel="stylesheet" href="features.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -44,7 +44,7 @@
     <button class="tab" data-tab="help">General Help Requests</button>
     <button class="tab" data-tab="accepted">Accepted Requests</button>
     <button class="tab" data-tab="completed">Completed Assistance</button>
-    <button class="tab" data-tab="profile">NGO Profile</button>
+    <button class="tab" data-tab="profile">NGO Profile</button><button class="tab" data-tab="reports">My Reports</button><button class="tab" data-tab="notifications">Notifications</button>
   </nav>
   <section id="panel-overview" class="panel section">
     <h2>Dashboard Overview</h2><p class="muted">Your organisation can accept multiple different help requests. Each individual request can be accepted by only one NGO.</p>
@@ -57,10 +57,12 @@
   <section id="panel-accepted" class="panel section" hidden><h2>Accepted Requests</h2><p class="muted">Contact information is available here only for cases accepted by your organisation or assigned to it by Admin.</p><div id="acceptedRows" class="records">Loading…</div></section>
   <section id="panel-completed" class="panel section" hidden><h2>Completed Assistance</h2><p class="muted">Your organisation's completed cases.</p><div id="completedRows" class="records">Loading…</div></section>
   <section id="panel-profile" class="panel section" hidden><h2>NGO Profile</h2><div id="profileRows" class="profile"></div><p class="small">For corrections to registration details, contact the FoodBridge Admin team.</p></section>
+  <section id="panel-reports" class="panel section" hidden><div class="sectionhead"><div><h2>My NGO Reports</h2><p>Download activity reports for this verified NGO only.</p></div></div><div class="report-controls"><label>Report period<select id="ngoReportRange"><option value="monthly">This month</option><option value="weekly">Last 7 days</option><option value="custom">Custom range</option><option value="complete">Complete report</option></select></label><label>From<input type="date" id="ngoReportFrom"></label><label>To<input type="date" id="ngoReportTo"></label><button class="primary" id="downloadNgoReport">Download PDF report</button></div><div id="ngoReportSummary" class="impact-grid"><div class="feature-empty">Choose a period and generate your report.</div></div></section>
+  <section id="panel-notifications" class="panel section" hidden><div class="sectionhead"><h2>Notifications</h2><button class="ghost" id="markNgoNotifications">Mark all read</button></div><div id="ngoNotifications" class="records"></div></section>
   <p class="foot">FoodBridge · Developed by Mohammad Asad Noori</p>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=6"></script><script src="ngo.js?v=1"></script>
+<script src="config.js?v=6"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="features.js?v=1"></script><script src="ngo.js?v=1"></script>
 </body></html>
