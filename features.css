@@ -4,3 +4,78 @@
 @media(max-width:700px){.feature-section{padding-top:35px;padding-bottom:35px}.feature-heading{align-items:flex-start;flex-direction:column}.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feedback-grid{grid-template-columns:1fr}.liquid-dock{width:min(360px,calc(100% - 24px));bottom:max(10px,env(safe-area-inset-bottom));border-radius:22px}.dock-item{min-height:54px}.dock-home{min-height:60px}.report-controls{align-items:stretch;flex-direction:column}.report-controls label{min-width:0}.report-controls button{width:100%}}
 
 .verified-badge{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:30px;background:#e4f6eb;color:#147449;font-size:10px;font-weight:850;white-space:nowrap}.language-toggle{border:1px solid #cfe0d4;background:#eff7f1;color:#176b4d;border-radius:9px;padding:7px 10px;font-weight:800;cursor:pointer;margin-left:10px}
+
+
+/* FIX: compact floating dock; isolate it from the site's global/mobile nav rules */
+body nav.liquid-dock {
+  position: fixed !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(306px, calc(100% - 32px)) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 68px !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  border-radius: 19px !important;
+  background: rgba(245,251,247,.82) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
+  backdrop-filter: blur(16px) saturate(1.35) !important;
+  box-shadow: 0 8px 25px rgba(14,54,34,.16), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+body nav.liquid-dock .dock-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 43px !important;
+  height: 43px !important;
+  padding: 4px 2px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  border-radius: 13px !important;
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+body nav.liquid-dock .dock-icon {
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+body nav.liquid-dock .dock-item.active {
+  transform: none !important;
+  box-shadow: 0 3px 10px rgba(23,107,77,.22) !important;
+}
+body nav.liquid-dock .dock-home {
+  min-height: 43px !important;
+  height: 43px !important;
+}
+body.has-liquid-dock {
+  padding-bottom: 78px !important;
+}
+@media (max-width: 540px) {
+  body nav.liquid-dock {
+    top: auto !important;
+    right: auto !important;
+    left: 50% !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    width: min(306px, calc(100% - 32px)) !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 5px !important;
+  }
+}
