@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="features.css?v=6">
 </head>
 <body>
 <div class="topline">✳ A smarter way to connect surplus food with communities</div>
@@ -128,6 +129,18 @@
     </div>
     <div class="values"><b>Connect</b><span>Food donors</span><b>Coordinate</b><span>NGOs &amp; volunteers</span><b>Encourage</b><span>Responsible sharing</span></div>
   </section>
+  <dialog id="impactDialog" class="feature-dialog feature-wide-dialog">
+    <form method="dialog" class="feature-close"><button aria-label="Close">×</button></form>
+    <div class="feature-heading"><div><label class="eyebrow">OUR IMPACT</label><h2>Small actions. <em>Meaningful change.</em></h2><p>Verified activity recorded through FoodBridge.</p></div><span class="impact-live">● Live platform totals</span></div>
+    <div class="impact-grid" id="publicImpact"><article><strong data-impact="completedFood">—</strong><span>Completed food donations</span></article><article><strong data-impact="completedHelp">—</strong><span>Completed help cases</span></article><article><strong data-impact="verifiedNgos">—</strong><span>Verified NGOs</span></article><article><strong data-impact="approvedFood">—</strong><span>Approved food listings</span></article></div>
+    <p class="feature-note">Totals are based on records currently stored in FoodBridge.</p>
+  </dialog>
+  <dialog id="feedbackReviewsDialog" class="feature-dialog feature-wide-dialog">
+    <form method="dialog" class="feature-close"><button aria-label="Close">×</button></form>
+    <div class="feature-heading"><div><label class="eyebrow">COMMUNITY VOICES</label><h2>Feedback &amp; <em>Reviews</em></h2><p>Public feedback shared by people using FoodBridge.</p></div><button class="feature-primary" id="openFeedback" type="button">＋ Share feedback</button></div>
+    <div class="feedback-grid" id="publicFeedback"></div>
+  </dialog>
+  <dialog id="feedbackDialog" class="feature-dialog"><form method="dialog" class="feature-close"><button aria-label="Close">×</button></form><h3>Share your experience</h3><p>Your feedback will be published immediately and visible to everyone.</p><form id="feedbackForm" class="feature-form"><label>Your name<input name="display_name" required maxlength="70"></label><label>Rating<select name="rating" required><option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Fair</option><option value="1">1 — Needs improvement</option></select></label><label>Your feedback<textarea name="message" rows="4" required maxlength="700"></textarea></label><button class="feature-primary" type="submit">Publish feedback</button><p id="feedbackMessage" class="feature-note" role="status"></p></form></dialog>
 </main>
 
 <footer>
@@ -249,8 +262,10 @@
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
+<nav class="liquid-dock" aria-label="Main sections"><button class="dock-item" data-dock="feedbackReviewsDialog"><span class="dock-icon">☆</span><span>Feedback &amp; Reviews</span></button><button class="dock-item dock-home active" data-dock="home"><span class="dock-icon">⌂</span><span>Home</span></button><button class="dock-item" data-dock="impactDialog"><span class="dock-icon">✦</span><span>Our Impact</span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js?v=4"></script>
 <script src="app.js?v=5"></script>
+<script src="features.js?v=2"></script>
 </body>
 </html>

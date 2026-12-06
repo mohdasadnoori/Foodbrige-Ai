@@ -80,3 +80,6 @@ body.has-liquid-dock { padding-bottom: 78px !important; }
   }
   nav.liquid-dock .dock-item { height: 44px !important; min-height: 44px !important; max-height: 44px !important; font-size: 8px !important; }
 }
+
+/* FoodBridge brand mark */
+.brand-logo{width:42px;height:42px;object-fit:contain;display:block;flex:0 0 42px}
