@@ -215,18 +215,28 @@
 
 <dialog id="ngoDialog">
   <form method="dialog" class="close"><button type="submit" aria-label="Close">×</button></form>
-  <h3>♡ NGO Registration</h3><p>Submit your organisation details for review.</p>
+  <h3>♡ NGO Registration</h3>
+  <p>Register your organisation. Email OTP verification is required before submission.</p>
   <form id="ngoForm" class="grid">
     <label class="wide">Organisation name<input name="name" required maxlength="150"></label>
     <label>Contact person<input name="person" required maxlength="100"></label>
     <label>Phone<input name="phone" type="tel" required maxlength="25"></label>
-    <label class="wide">Email address<input name="email" type="email" required maxlength="254" placeholder="organisation@example.com"></label>
+    <label class="wide">Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="organisation@example.com"></label>
     <label class="wide">Area / full address<input name="area" required maxlength="250"></label>
     <label>City<input name="city" required maxlength="100"></label>
     <label>State<input name="state" required maxlength="100"></label>
     <label class="wide">Organisation work<textarea name="work" rows="3" maxlength="1500"></textarea></label>
-    <label class="wide consent"><input type="checkbox" required>I confirm the information is accurate and understand registration is subject to verification.</label>
-    <button class="btn wide" type="submit">Submit for verification →</button>
+    <label class="wide">Create password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="wide">Confirm password<input name="confirm_password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="wide consent"><input name="consent" type="checkbox" required> I confirm the information is accurate and understand registration is subject to verification.</label>
+    <button class="btn wide" type="submit" id="ngoSendOtp">Send Email OTP →</button>
+  </form>
+  <form id="ngoVerifyForm" class="grid" hidden>
+    <p class="wide">Enter the verification code sent to your email address.</p>
+    <label class="wide">Email OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" required placeholder="Enter OTP"></label>
+    <button class="btn wide" type="submit" id="ngoVerifyOtp">Verify OTP &amp; Submit Registration →</button>
+    <button class="outline wide" type="button" id="ngoResendOtp">Resend OTP</button>
+    <button class="outline wide" type="button" id="ngoBackToDetails">← Edit NGO details</button>
   </form>
 </dialog>
 

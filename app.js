@@ -88,7 +88,13 @@
     });
 
     foodForm?.addEventListener("submit", submitFood);
-    ngoForm?.addEventListener("submit", submitNGO);
+    ngoForm?.addEventListener("submit", startNGORegistration);
+    $("#ngoVerifyForm")?.addEventListener("submit", verifyNGORegistration);
+    $("#ngoResendOtp")?.addEventListener("click", resendNGOOTP);
+    $("#ngoBackToDetails")?.addEventListener("click", () => {
+      $("#ngoVerifyForm").hidden = true;
+      ngoForm.hidden = false;
+    });
     helpRequestForm?.addEventListener("submit", submitHelpRequest);
     $("#search")?.addEventListener("input", renderListings);
     $("#category")?.addEventListener("change", renderListings);
@@ -228,46 +234,125 @@
     }
   }
 
-  async function submitNGO(event) {
+  async function startNGORegistration(event) {
     event.preventDefault();
     if (!db) return toast("Database connection is not ready. Please refresh and try again.");
 
     const form = ngoForm;
-    const button = form.querySelector('[type="submit"]');
-    const originalText = button.textContent;
+    const button = $("#ngoSendOtp");
+    const v = Object.fromEntries(new FormData(form).entries());
+    if (v.password !== v.confirm_password) return toast("Passwords do not match.");
+    if ((v.password || "").length < 8) return toast("Use a password with at least 8 characters.");
 
-    const row = {
-      ngo_name: value(form, "name"),
-      contact_person: value(form, "person"),
-      phone: value(form, "phone"),
-      email: value(form, "email"),
-      address: value(form, "area"),
-      city: value(form, "city"),
-      state: value(form, "state"),
-      description: value(form, "work") || null,
-      verification_status: "pending"
+    const registration = {
+      ngo_name: (v.name || "").trim(),
+      registration_number: null,
+      contact_person: (v.person || "").trim(),
+      email: (v.email || "").trim().toLowerCase(),
+      phone: (v.phone || "").trim(),
+      address: (v.area || "").trim(),
+      city: (v.city || "").trim(),
+      state: (v.state || "").trim(),
+      description: (v.work || "").trim() || null
     };
 
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = "Sending OTP…";
     try {
-      if (!row.ngo_name || !row.contact_person || !row.phone || !row.email ||
-          !row.address || !row.city || !row.state) {
-        throw new Error("Please complete all required NGO details.");
-      }
-
-      button.disabled = true;
-      button.textContent = "Submitting...";
-      const { error } = await db.from("ngos").insert(row);
+      const { data, error } = await db.auth.signUp({
+        email: registration.email,
+        password: v.password,
+        options: { data: { account_type: "ngo" } }
+      });
       if (error) throw error;
-
-      form.reset();
-      closeDialog(ngoDialog);
-      toast("NGO registration submitted successfully. Verification is pending.");
+      if (!data?.user) throw new Error("Account could not be created. Please try again.");
+      form.dataset.registration = JSON.stringify(registration);
+      form.hidden = true;
+      $("#ngoVerifyForm").hidden = false;
+      $("#ngoVerifyForm").querySelector('[name="token"]').focus();
+      toast("OTP request submitted. Check your email, including Spam.");
     } catch (error) {
-      console.error("NGO registration:", error);
-      toast("NGO registration failed: " + (error.message || "Unknown error"));
+      console.error("NGO OTP send:", error);
+      toast("Could not send OTP: " + (error.message || "Please try again."));
     } finally {
       button.disabled = false;
-      button.textContent = originalText;
+      button.textContent = original;
+    }
+  }
+
+  async function verifyNGORegistration(event) {
+    event.preventDefault();
+    const form = ngoForm;
+    let registration;
+    try { registration = JSON.parse(form.dataset.registration || ""); }
+    catch { return toast("Please start NGO registration again."); }
+
+    const verifyForm = $("#ngoVerifyForm");
+    const button = $("#ngoVerifyOtp");
+    const token = (verifyForm.elements.namedItem("token").value || "").trim();
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = "Verifying…";
+    try {
+      const { data: sessionData } = await db.auth.getSession();
+      let activeSession = sessionData?.session || null;
+      if (!activeSession || activeSession.user?.email?.toLowerCase() !== registration.email) {
+        const { data, error } = await db.auth.verifyOtp({
+          email: registration.email,
+          token,
+          type: "signup"
+        });
+        if (error) throw error;
+        activeSession = data?.session || null;
+      }
+      if (!activeSession) throw new Error("Email verified, but login session was not created. Please try logging in.");
+
+      const { data: result, error: rpcError } = await db.rpc("ngo_register_authenticated", {
+        p_ngo_name: registration.ngo_name,
+        p_registration_number: registration.registration_number,
+        p_contact_person: registration.contact_person,
+        p_phone: registration.phone,
+        p_address: registration.address,
+        p_city: registration.city,
+        p_state: registration.state,
+        p_description: registration.description
+      });
+      if (rpcError) throw rpcError;
+      if (result && result.ok === false) throw new Error(result.message || "NGO registration could not be submitted.");
+
+      await db.auth.signOut();
+      form.reset();
+      delete form.dataset.registration;
+      verifyForm.reset();
+      verifyForm.hidden = true;
+      form.hidden = false;
+      closeDialog(ngoDialog);
+      toast("Email verified! NGO registration submitted. Admin approval is pending. You can log in after approval.");
+    } catch (error) {
+      console.error("NGO OTP verification/registration:", error);
+      toast("Verification/registration failed: " + (error.message || "Please try again. If email is already verified, submit again to retry registration."));
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+    }
+  }
+
+  async function resendNGOOTP() {
+    const form = ngoForm;
+    let registration;
+    try { registration = JSON.parse(form.dataset.registration || ""); }
+    catch { return toast("Please start NGO registration again."); }
+    const button = $("#ngoResendOtp");
+    button.disabled = true;
+    try {
+      const { error } = await db.auth.resend({ type: "signup", email: registration.email });
+      if (error) throw error;
+      toast("OTP resend request submitted. Check your inbox and Spam folder.");
+    } catch (error) {
+      toast("Could not resend OTP: " + (error.message || "Please try again later."));
+    } finally {
+      button.disabled = false;
     }
   }
 
