@@ -14,35 +14,14 @@
 <main class="shell">
 <section id="loginPanel" class="panel login">
   <div class="eyebrow">NGO ACCESS</div><h1>NGO Portal</h1>
-  <p>Registered NGOs can sign in using their email and password.</p>
+  <p>Approved NGOs can sign in using their registered email and password.</p>
   <form id="passwordLoginForm">
     <label>Registered NGO email<input name="email" type="email" required autocomplete="username" placeholder="name@organisation.org"></label>
     <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
     <button class="primary" type="submit" id="loginBtn">Login</button>
   </form>
   <p id="loginMessage" class="message" role="status"></p>
-  <hr style="border:0;border-top:1px solid #e1ebe4;margin:22px 0">
-  <h2>New NGO Registration</h2>
-  <p class="small">Fill in your organisation details and create a password. Email OTP is required only once for verification.</p>
-  <form id="ngoRegisterForm">
-    <label>NGO Name<input name="ngo_name" required maxlength="150"></label>
-    <label>Registration Number (if available)<input name="registration_number" maxlength="100"></label>
-    <label>Representative Name<input name="contact_person" required maxlength="120"></label>
-    <label>Email Address<input name="email" type="email" required autocomplete="email"></label>
-    <label>Mobile Number<input name="phone" type="tel" required maxlength="25"></label>
-    <label>Full Address<input name="address" required maxlength="300"></label>
-    <label>City<input name="city" required maxlength="100"></label>
-    <label>State<input name="state" required maxlength="100"></label>
-    <label>About NGO / Work<input name="description" maxlength="700"></label>
-    <label>Create Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-    <label>Confirm Password<input name="confirm_password" type="password" required minlength="8" autocomplete="new-password"></label>
-    <button class="primary" type="submit" id="registerSendOtp">Send Email OTP</button>
-  </form>
-  <form id="registerVerifyForm" hidden>
-    <label>Email OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" required placeholder="Enter email code"></label>
-    <button class="primary" type="submit">Verify OTP &amp; Submit Registration</button>
-  </form>
-  <p class="small">After registration, Admin will review your NGO. Dashboard access starts only after approval.</p>
+
   <a class="back" href="index.html">← Back to FoodBridge</a>
 </section>
 
@@ -70,18 +49,18 @@
     <div id="overviewNotice" class="notice">Your activity summary will appear here.</div>
   </section>
   <section id="panel-food" class="panel section" hidden>
-    <div class="sectionhead"><div><h2>Available Food</h2><p class="muted">Approved listings ranked for your organisation.</p></div><input id="foodSearch" placeholder="Search food or location"></div>
+    <div class="sectionhead"><div><h2>Available Food</h2><p class="muted">All approved food donations are shown. Nearby and suitable donations appear first.</p></div><input id="foodSearch" placeholder="Search food or location"></div>
     <div class="ai-match-panel">
-      <div class="ai-match-head"><div><span class="ai-kicker">✦ SMART MATCH ENGINE</span><h3>Recommended for your NGO</h3><p>Set your needs and FoodBridge will rank available donations using category, location, quantity and pickup timing.</p></div><span class="ai-mark">AI</span></div>
+      <div class="ai-match-head"><div><span class="ai-kicker">✦ SMART MATCH ENGINE</span><h3>Recommended for your NGO</h3><p>All available donations remain visible. Add optional preferences to rank the most suitable and nearby donations first.</p></div><span class="ai-mark">AI</span></div>
       <div class="match-controls">
         <label>Food category
-          <select id="matchCategory"><option value="all">Any category</option><option>Cooked meals</option><option>Packaged food</option><option>Fruits &amp; vegetables</option><option>Bakery</option></select>
+          <select id="matchCategory"><option value="all" selected>Any category</option><option>Cooked meals</option><option>Packaged food</option><option>Fruits &amp; vegetables</option><option>Bakery</option></select>
         </label>
-        <label>Preferred area (optional)<input id="matchArea" maxlength="120" placeholder="e.g. Civil Lines"></label>
-        <label>Minimum quantity (optional)<input id="matchQuantity" type="number" min="0.01" step="0.01" placeholder="e.g. 20"></label>
-        <label>Quantity unit<select id="matchUnit"><option value="meals">Meals</option><option value="packets">Packets</option><option value="kg">Kilograms</option><option value="crates">Crates</option><option value="boxes">Boxes</option><option value="litres">Litres</option></select></label>
+        <label>Preferred area (optional)<input id="matchArea" maxlength="120" placeholder="Optional: e.g. Civil Lines"></label>
+        <label>Minimum quantity (optional)<input id="matchQuantity" type="number" min="0.01" step="0.01" placeholder="Leave blank for all quantities"></label>
+        <label>Quantity unit<select id="matchUnit"><option value="" selected>Choose if needed</option><option value="meals">Meals</option><option value="packets">Packets</option><option value="kg">Kilograms</option><option value="crates">Crates</option><option value="boxes">Boxes</option><option value="litres">Litres</option></select></label>
       </div>
-      <div id="matchSummary" class="match-summary" aria-live="polite">Set your requirements to see ranked recommendations.</div>
+      <div id="matchSummary" class="match-summary" aria-live="polite">Showing all available donations. Add preferences to improve the recommendations.</div>
       <p class="match-note">Match scores are explainable recommendations based on the information available in FoodBridge. Please confirm food safety and collection details before requesting.</p>
     </div>
     <div id="foodRows" class="records">Loading…</div>
