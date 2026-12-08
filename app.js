@@ -37,10 +37,23 @@
     return String(field?.value ?? "").trim();
   }
 
-  function toISO(localDateTime) {
-    if (!localDateTime) return null;
-    const date = new Date(localDateTime);
+  function toISOFromFields(form, dateName, timeName) {
+    const datePart = value(form, dateName);
+    const timePart = value(form, timeName);
+    if (!datePart || !timePart) return null;
+    const date = new Date(`${datePart}T${timePart}`);
     return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  }
+
+  function setCurrentPickupStart(form) {
+    if (!form) return;
+    const now = new Date();
+    const dateField = form.elements.namedItem("pickupFromDate");
+    const timeField = form.elements.namedItem("pickupFromTime");
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    const stamp = localDate.toISOString();
+    if (dateField) dateField.value = stamp.slice(0, 10);
+    if (timeField) timeField.value = stamp.slice(11, 16);
   }
 
   function formatDate(dateValue) {
@@ -103,13 +116,8 @@
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
 
-    // Default pickup start to the current local time; user can change it.
-    const pickupFrom = foodForm?.elements.namedItem("pickupFrom");
-    if (pickupFrom && !pickupFrom.value) {
-      const now = new Date();
-      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      pickupFrom.value = now.toISOString().slice(0, 16);
-    }
+    // Default pickup date/time separately for better Android browser support.
+    if (foodForm && !value(foodForm, "pickupFromDate")) setCurrentPickupStart(foodForm);
   }
 
   function connectSupabase() {
@@ -129,9 +137,11 @@
     const originalText = button.textContent;
 
     const quantity = Number(value(form, "quantity"));
-    const pickupStart = toISO(value(form, "pickupFrom"));
-    const pickupEnd = toISO(value(form, "until"));
-    const preparedAt = toISO(value(form, "preparedAt"));
+    const pickupStart = toISOFromFields(form, "pickupFromDate", "pickupFromTime");
+    const pickupEnd = toISOFromFields(form, "untilDate", "untilTime");
+    const preparedDate = value(form, "preparedAtDate");
+    const preparedTime = value(form, "preparedAtTime");
+    const preparedAt = toISOFromFields(form, "preparedAtDate", "preparedAtTime");
 
     const row = {
       donor_name: value(form, "donor"),
@@ -165,7 +175,10 @@
       if (new Date(pickupEnd).getTime() <= new Date(pickupStart).getTime()) {
         throw new Error("Available-until time must be later than pickup start time.");
       }
-      if (value(form, "preparedAt") && !preparedAt) {
+      if ((preparedDate && !preparedTime) || (!preparedDate && preparedTime)) {
+        throw new Error("Please select both the food preparation date and time, or leave both empty.");
+      }
+      if ((preparedDate || preparedTime) && !preparedAt) {
         throw new Error("Please enter a valid food preparation date and time.");
       }
 
@@ -176,12 +189,7 @@
 
       form.reset();
       closeDialog(foodDialog);
-      const startField = form.elements.namedItem("pickupFrom");
-      if (startField) {
-        const now = new Date();
-        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-        startField.value = now.toISOString().slice(0, 16);
-      }
+      setCurrentPickupStart(form);
       toast("Food listing submitted. It will appear after admin approval.");
     } catch (error) {
       console.error("Food submission:", error);

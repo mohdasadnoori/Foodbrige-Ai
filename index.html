@@ -188,17 +188,26 @@
           </label>
           <label>City<input name="city" required maxlength="100" placeholder="e.g. Budaun"></label>
           <label>State<input name="state" required maxlength="100" placeholder="e.g. Uttar Pradesh"></label>
-          <label>Pickup available from
-            <input name="pickupFrom" type="datetime-local" required>
+          <label>Pickup date
+            <input name="pickupFromDate" type="date" required>
           </label>
-          <label>Available until
-            <input name="until" type="datetime-local" required>
+          <label>Pickup time
+            <input name="pickupFromTime" type="time" required>
+          </label>
+          <label>Available until date
+            <input name="untilDate" type="date" required>
+          </label>
+          <label>Available until time
+            <input name="untilTime" type="time" required>
           </label>
           <label>Contact phone
             <input name="phone" type="tel" required maxlength="25" placeholder="Contact number">
           </label>
-          <label>Food prepared at
-            <input name="preparedAt" type="datetime-local">
+          <label>Food prepared date (optional)
+            <input name="preparedAtDate" type="date">
+          </label>
+          <label>Food prepared time (optional)
+            <input name="preparedAtTime" type="time">
           </label>
           <label class="wide">Pickup / storage notes
             <textarea name="notes" rows="3" maxlength="1500" placeholder="Packaging, storage, allergens and pickup details"></textarea>
