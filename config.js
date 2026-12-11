@@ -4,6 +4,6 @@
 
 window.FOODBRIDGE_CONFIG = {
   mode: "supabase",
-  supabaseUrl: "https://qfdmotiavnetngisvmck.supabase.co",
-  supabaseAnonKey: "sb_publishable_xNa8qIYY0fBbKtpCkgxQGA_nvlZ3ZPI"
+  supabaseUrl: "https://oiucttxrrfogriprziqb.supabase.co",
+  supabaseAnonKey: "sb_publishable_LLTWHtqb0dwU0Ie655kTaw_EXE3_uJu"
 };
